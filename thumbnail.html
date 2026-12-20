@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강의 썸네일 | 미라클마케팅 맴버십 랜딩페이지 3차 강의</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --backdrop: #F1F5F9;
+      --surface-soft: #F8FAFC;
+      --border: #E2E8F0;
+      --ink-primary: #0A1020;
+      --ink-headline: #111827;
+      --ink-body: #334155;
+      --ink-secondary: #64748B;
+      --grad-primary: linear-gradient(
+        115deg,
+        #EA48E1 0%,
+        #FA8AF9 18%,
+        #A8AEFE 48%,
+        #6496FD 68%,
+        #1580FD 84%,
+        #154FDF 100%
+      );
+      --grad-vertical: linear-gradient(
+        180deg,
+        #EA48E1 0%,
+        #A8AEFE 50%,
+        #1580FD 100%
+      );
+      --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background: var(--backdrop);
+      color: var(--ink-body);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all;
+    }
+
+    /* 16:9 Thumbnail Artboard (1280 x 720) */
+    .thumb-canvas {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background: var(--white);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 24px 64px rgba(10, 16, 32, 0.12);
+    }
+
+    /* Ambient Soft Light Field (contained strictly inside canvas) */
+    .ambient-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle 360px at 81% 56%, rgba(234, 72, 225, 0.14) 0%, rgba(168, 174, 254, 0.17) 44%, rgba(21, 128, 253, 0.12) 72%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 280px 180px at 96% 8%, rgba(21, 128, 253, 0.08) 0%, rgba(168, 174, 254, 0.06) 55%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 260px at 6% 96%, rgba(234, 72, 225, 0.06) 0%, rgba(168, 174, 254, 0.05) 55%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    /* Soft Fusion Ribbon SVG backdrop */
+    .ribbon-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Original untouched AI+Cross logo framing */
+    .logo-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: transparent;
+      width: 72px;
+      height: 48px;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(3.25) translate(0.95%, 2.15%);
+      transform-origin: center center;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Left Editorial Zone */
+    .zone-left {
+      position: relative;
+      z-index: 3;
+      width: 780px;
+      height: 712px;
+      padding: 52px 0 50px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-text {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-body);
+      line-height: 1.25;
+    }
+
+    .brand-sep {
+      color: #CBD5E1;
+      font-weight: 400;
+      margin: 0 8px;
+    }
+
+    .brand-sub {
+      color: var(--ink-headline);
+      font-weight: 750;
+    }
+
+    .headline-block {
+      margin: auto 0;
+      padding: 12px 0 8px;
+    }
+
+    .thumb-headline {
+      font-size: 76px;
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      color: var(--ink-primary);
+      margin-bottom: 28px;
+    }
+
+    .hl-underline {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .hl-underline::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 4px;
+      height: 13px;
+      border-radius: 99px;
+      background: linear-gradient(
+        115deg,
+        rgba(234, 72, 225, 0.34) 0%,
+        rgba(168, 174, 254, 0.42) 48%,
+        rgba(21, 128, 253, 0.36) 100%
+      );
+      z-index: -1;
+    }
+
+    .thumb-workflow {
+      font-size: 26px;
+      font-weight: 650;
+      line-height: 1.4;
+      letter-spacing: -0.022em;
+      color: var(--ink-body);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .wf-arrow {
+      color: #154FDF;
+      font-weight: 800;
+    }
+
+    .thumb-subtitle-line {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: -0.015em;
+    }
+
+    .lecturer-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      max-width: 510px;
+    }
+
+    .lecturer-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .lecturer-org {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: -0.015em;
+    }
+
+    /* Right Portrait Zone */
+    .zone-right {
+      position: absolute;
+      right: 26px;
+      bottom: 8px;
+      width: 520px;
+      height: 690px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      max-height: 676px;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    /* Floating Minimalist 디자인.md Spec Card (motif beside lower-left of portrait) */
+    .spec-motif {
+      position: absolute;
+      left: 616px;
+      bottom: 52px;
+      width: 174px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px 14px 20px;
+      box-shadow: 0 14px 32px rgba(10, 16, 32, 0.08);
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .spec-motif::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--grad-vertical);
+    }
+
+    .spec-motif-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .spec-motif-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--grad-primary);
+      margin-bottom: 8px;
+    }
+
+    .spec-motif-meta {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    /* Continuous Bottom Primary Fusion Anchor Bar */
+    .bottom-anchor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: var(--grad-primary);
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <div class="thumb-canvas" id="thumbnailCanvas" role="img" aria-label="미라클마케팅 맴버십 랜딩페이지 3차 강의 썸네일: 로고 하나로 끝내는 랜딩페이지 디자인 통일, 백형진 소장 미라클마케팅 AI 사원">
+    <div class="ambient-light" aria-hidden="true"></div>
+
+    <!-- Soft Fusion Translucent Flowing Ribbons -->
+    <svg class="ribbon-svg" viewBox="0 0 1280 720" aria-hidden="true">
+      <defs>
+        <linearGradient id="ribGrad1" x1="36%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#EA48E1" stop-opacity="0.14" />
+          <stop offset="48%" stop-color="#A8AEFE" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#1580FD" stop-opacity="0.13" />
+        </linearGradient>
+        <linearGradient id="ribGrad2" x1="45%" y1="80%" x2="100%" y2="20%">
+          <stop offset="0%" stop-color="#FA8AF9" stop-opacity="0.11" />
+          <stop offset="52%" stop-color="#6496FD" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#154FDF" stop-opacity="0.10" />
+        </linearGradient>
+      </defs>
+      <path d="M 480 720 C 660 560, 840 600, 1020 430 C 1130 326, 1210 290, 1280 260 L 1280 420 C 1190 465, 1110 510, 980 610 C 890 680, 780 710, 680 720 Z" fill="url(#ribGrad1)" />
+      <path d="M 600 720 C 760 440, 960 390, 1280 120 L 1280 250 C 1020 460, 860 510, 750 720 Z" fill="url(#ribGrad2)" />
+    </svg>
+
+    <!-- Left Editorial Zone -->
+    <div class="zone-left">
+      <div class="brand-row">
+        <span class="logo-frame">
+          <img src="assets/logo-ministry-ai.png" alt="목회 AI 연구소 공식 로고" />
+        </span>
+        <div class="brand-text">
+          <span>미라클마케팅 AI 사원</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-sub">미라클마케팅 맴버십 3차 강의</span>
+        </div>
+      </div>
+
+      <div class="headline-block">
+        <h1 class="thumb-headline">
+          로고 하나로 끝내는<br />
+          랜딩페이지 <span class="hl-underline">디자인 통일</span>
+        </h1>
+        <p class="thumb-workflow">
+          <span>나의 로고</span>
+          <span class="wf-arrow">→</span>
+          <span>디자인.md</span>
+          <span class="wf-arrow">→</span>
+          <span>AIDA 기획 · 자동 배포</span>
+        </p>
+        <p class="thumb-subtitle-line">나의 로고를 통해 랜딩페이지 전체 디자인을 구성하여 제공하라!</p>
+      </div>
+
+      <div class="lecturer-row">
+        <span class="lecturer-name">백형진 소장</span>
+        <span class="lecturer-org">미라클마케팅 AI 사원</span>
+      </div>
+    </div>
+
+    <!-- Right Portrait Zone -->
+    <div class="zone-right">
+      <img class="portrait-img" src="assets/director-baek.png" alt="목회 AI 연구소 백형진 소장" />
+    </div>
+
+    <!-- Floating Minimalist 디자인.md Motif -->
+    <div class="spec-motif" aria-hidden="true">
+      <div class="spec-motif-title">디자인.md</div>
+      <div class="spec-motif-bar"></div>
+      <div class="spec-motif-meta">White · Navy<br />Soft Fusion v2.0</div>
+    </div>
+
+    <div class="bottom-anchor" aria-hidden="true"></div>
+  </div>
+</body>
+</html>
